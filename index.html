@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Primeras Historias Digitales</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .text-editor-container {
+            position: relative;
+        }
+        .formatted-output {
+            min-height: 100px;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            background-color: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            cursor: text;
+        }
+        .formatted-output:focus {
+            outline: 2px solid #3b82f6;
+            outline-offset: 2px;
+        }
+        .text-area-section {
+            display: flex;
+            flex-direction: column;
+        }
+        .canvas-container {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 75%; /* 4:3 Aspect Ratio */
+        }
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body class="bg-blue-100 p-4 sm:p-8 flex items-center justify-center min-h-screen">
+
+<div id="welcome-screen" class="container bg-white p-6 sm:p-10 rounded-xl shadow-lg w-full max-w-4xl text-center">
+    <h1 class="text-4xl sm:text-5xl font-bold text-pink-600 mb-6 animate-pulse">
+        ¡Bienvenido a la aventura de escribir!
+    </h1>
+    <p class="text-lg sm:text-xl text-gray-700 mb-8">
+        Elige tu grado para comenzar a crear historias mágicas.
+    </p>
+    <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+        <button class="grade-button px-8 py-4 rounded-full text-xl font-bold transition-transform duration-300 transform hover:scale-105 bg-purple-500 text-white shadow-lg" onclick="startCourse('grade1')">
+            Primer Grado
+        </button>
+        <button class="grade-button px-8 py-4 rounded-full text-xl font-bold transition-transform duration-300 transform hover:scale-105 bg-orange-500 text-white shadow-lg" onclick="startCourse('grade2')">
+            Segundo Grado
+        </button>
+    </div>
+</div>
+
+<div id="app-container" class="container bg-white p-6 sm:p-10 rounded-xl shadow-lg w-full max-w-4xl hidden">
+    <!-- Main Title -->
+    <h1 class="text-3xl sm:text-4xl font-bold text-center text-pink-600 mb-6">
+        💻 Mis Primeras Historias Digitales 💻
+    </h1>
+
+    <!-- Grade Selection Buttons -->
+    <div class="text-center mb-8 flex justify-center flex-wrap gap-4">
+        <button class="grade-button px-6 py-3 rounded-full text-lg font-semibold transition-colors duration-300 bg-purple-500 text-white shadow-lg" onclick="showGrade('grade1')">
+            Primer Grado
+        </button>
+        <button class="grade-button px-6 py-3 rounded-full text-lg font-semibold transition-colors duration-300 bg-orange-500 text-white shadow-lg" onclick="showGrade('grade2')">
+            Segundo Grado
+        </button>
+        <button class="px-6 py-3 rounded-full text-lg font-semibold transition-colors duration-300 bg-red-500 text-white shadow-lg" onclick="resetData()">
+            Empezar de nuevo
+        </button>
+    </div>
+    
+    <!-- Student Name Input -->
+    <div class="mb-6">
+        <label for="student-name" class="text-gray-600 font-semibold text-lg mb-1 block">Tu nombre o nombres:</label>
+        <input type="text" id="student-name" class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Escribe aquí tu nombre...">
+    </div>
+
+    <!-- Primer Grado Section -->
+    <div id="grade1" class="grade-section hidden">
+        <h2 class="text-2xl font-bold text-purple-700 border-b-2 border-purple-200 pb-2 mb-4">
+            ¡Crea tu personaje y su historia!
+        </h2>
+        <p class="text-gray-600 mb-4">
+            Usa el teclado para responder las preguntas y dar vida a tu personaje.
+        </p>
+
+        <div class="activity p-6 bg-purple-50 rounded-lg mb-6">
+            <h4 class="text-xl font-bold text-purple-900 mb-4">
+                Actividad: Conociendo a mi personaje
+            </h4>
+            <div class="space-y-4">
+                <div class="text-area-section">
+                    <label for="grade1-q1" class="text-gray-600 mb-1 font-semibold">Mi personaje favorito se llama:</label>
+                    <textarea id="grade1-q1" class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Escribe el nombre aquí..."></textarea>
+                </div>
+                <div class="text-area-section">
+                    <label for="grade1-q2" class="text-gray-600 mb-1 font-semibold">Mi personaje es un(a):</label>
+                    <textarea id="grade1-q2" class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Ej: Un dragón, un robot, una princesa..."></textarea>
+                </div>
+                <div class="text-area-section">
+                    <label for="grade1-q3" class="text-gray-600 mb-1 font-semibold">Le encanta:</label>
+                    <textarea id="grade1-q3" class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Ej: Volar, leer libros, comer galletas..."></textarea>
+                </div>
+                <div class="text-area-section">
+                    <label for="grade1-q4" class="text-gray-600 mb-1 font-semibold">El lugar de la historia es:</label>
+                    <textarea id="grade1-q4" class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Ej: Un bosque encantado, una ciudad futurista..."></textarea>
+                </div>
+                <div class="text-area-section">
+                    <label for="grade1-q5" class="text-gray-600 mb-1 font-semibold">Tiene un amigo que es:</label>
+                    <textarea id="grade1-q5" class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Ej: Un conejo parlanchín, una estrella fugaz..."></textarea>
+                </div>
+                <div class="text-area-section">
+                    <label for="grade1-q6" class="text-gray-600 mb-1 font-semibold">Se enfrenta a un problema que debe resolver:</label>
+                    <textarea id="grade1-q6" class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Ej: El malvado hechicero robó la magia, la princesa está en problemas..."></textarea>
+                </div>
+                <div class="text-area-section">
+                    <label for="grade1-q7" class="text-gray-600 mb-1 font-semibold">Al final de la historia, pasa lo siguiente:</label>
+                    <textarea id="grade1-q7" class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Escribe el final de la historia..."></textarea>
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap gap-2 mt-6">
+                <button onclick="readStory('grade1')" class="px-6 py-3 rounded-full text-lg font-semibold transition-colors duration-300 bg-green-500 text-white hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-500">
+                    Leer mi historia
+                </button>
+                <button onclick="exportProject('grade1')" class="px-6 py-3 rounded-full text-lg font-semibold transition-colors duration-300 bg-orange-500 text-white hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                    Exportar proyecto
+                </button>
+                <input type="file" id="import-grade1" accept=".json" class="hidden" onchange="importProject(event, 'grade1')">
+                <button onclick="document.getElementById('import-grade1').click()" class="px-6 py-3 rounded-full text-lg font-semibold transition-colors duration-300 bg-blue-500 text-white hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    Importar proyecto
+                </button>
+            </div>
+        </div>
+        
+        <!-- Drawing activity for Grade 1 -->
+        <h4 class="text-xl font-bold text-purple-900 mb-2">
+            Actividad: Dibuja tu personaje 🎨
+        </h4>
+        <p class="text-gray-600 mb-4">
+            ¡Ahora vamos a dibujar! Usa el mouse o el dedo para crear un dibujo de tu personaje principal.
+        </p>
+        <div class="activity p-6 bg-purple-50 rounded-lg flex flex-col items-center">
+            <div class="canvas-container w-full">
+                 <canvas id="drawing-canvas-grade1" class="border-2 border-gray-400 rounded-lg bg-white mb-4"></canvas>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <input type="color" id="color-picker-grade1" value="#000000" class="w-10 h-10 border-none rounded-full cursor-pointer p-0">
+                <button onclick="clearCanvas('drawing-canvas-grade1')" class="px-4 py-2 rounded-full font-semibold transition-colors duration-300 bg-red-500 text-white hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-500">
+                    Borrar
+                </button>
+                <button onclick="downloadCanvas('drawing-canvas-grade1')" class="px-4 py-2 rounded-full font-semibold transition-colors duration-300 bg-orange-500 text-white hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                    Descargar dibujo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Segundo Grado Section -->
+    <div id="grade2" class="grade-section hidden">
+        <h2 class="text-2xl font-bold text-orange-700 border-b-2 border-orange-200 pb-2 mb-4">
+            ¡Crea una historia completa con formato!
+        </h2>
+        <p class="text-gray-600 mb-4">
+            Usa el teclado para responder las preguntas y dar vida a tu personaje.
+        </p>
+
+        <div class="activity p-6 bg-orange-50 rounded-lg">
+            <h4 class="text-xl font-bold text-orange-900 mb-2">
+                Actividad 1: Planeando mi historia
+            </h4>
+            <div class="space-y-4 mb-6">
+                <div class="text-area-section">
+                    <label for="grade2-q1-title" class="text-gray-600 mb-1 font-semibold">El título de mi cuento es:</label>
+                    <input type="text" id="grade2-q1-title" placeholder="Escribe el título aquí..." class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                </div>
+                <div class="text-area-section">
+                    <label for="grade2-q2-character" class="text-gray-600 mb-1 font-semibold">El personaje principal es:</label>
+                    <textarea id="grade2-q2-character" class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="Ej: Un dragón que lanza hielo, una gata detective..."></textarea>
+                </div>
+                <div class="text-area-section">
+                    <label for="grade2-q3-setting" class="text-gray-600 mb-1 font-semibold">La historia sucede en:</label>
+                    <textarea id="grade2-q3-setting" class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="Ej: Una ciudad flotante, un castillo misterioso..."></textarea>
+                </div>
+                <div class="text-area-section">
+                    <label for="grade2-q4-problem" class="text-gray-600 mb-1 font-semibold">El problema que debe resolver es:</label>
+                    <textarea id="grade2-q4-problem" class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="Ej: Un robot gigante se llevó todos los juguetes del mundo..."></textarea>
+                </div>
+            </div>
+
+            <h4 class="text-xl font-bold text-orange-900 mb-2">
+                Actividad 2: Escribiendo y dando formato
+            </h4>
+            <p class="text-gray-700 mb-3">
+                Ahora, usa lo que planeaste y completa tu historia. Selecciona una palabra y usa los botones para darle formato.
+            </p>
+            <div contenteditable="true" id="editor" class="formatted-output mb-4 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                <p>Escribe aquí para terminar tu historia...</p>
+            </div>
+            <div class="flex flex-wrap gap-2 mb-4">
+                <button onclick="formatText('bold')" class="px-4 py-2 rounded-full font-bold bg-gray-300 text-gray-700 hover:bg-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                    B
+                </button>
+                <button onclick="formatText('italic')" class="px-4 py-2 rounded-full italic bg-gray-300 text-gray-700 hover:bg-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                    I
+                </button>
+                <input type="color" onchange="formatText('foreColor', this.value)" class="w-10 h-10 border-none rounded-full cursor-pointer p-0">
+                <input type="number" id="fontSize" value="16" onchange="formatText('fontSize', this.value + 'px')" class="w-16 p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+            </div>
+
+            <h4 class="text-xl font-bold text-orange-900 mb-2">
+                Actividad 3: Dibujando mi historia 🎨
+            </h4>
+            <p class="text-gray-600 mb-4">
+                ¡Ahora vamos a dibujar! Usa el mouse o el dedo para crear un dibujo de tu personaje principal.
+            </p>
+            <div class="activity p-6 bg-orange-50 rounded-lg flex flex-col items-center">
+                 <div class="canvas-container w-full">
+                    <canvas id="drawing-canvas-grade2" class="border-2 border-gray-400 rounded-lg bg-white mb-4"></canvas>
+                 </div>
+                <div class="flex flex-wrap gap-2">
+                    <input type="color" id="color-picker-grade2" value="#000000" class="w-10 h-10 border-none rounded-full cursor-pointer p-0">
+                    <button onclick="clearCanvas('drawing-canvas-grade2')" class="px-4 py-2 rounded-full font-semibold transition-colors duration-300 bg-red-500 text-white hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-500">
+                        Borrar
+                    </button>
+                    <button onclick="downloadCanvas('drawing-canvas-grade2')" class="px-4 py-2 rounded-full font-semibold transition-colors duration-300 bg-orange-500 text-white hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        Descargar dibujo
+                    </button>
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap gap-2 mt-6">
+                <button onclick="readStory('grade2')" class="px-6 py-3 rounded-full text-lg font-semibold transition-colors duration-300 bg-green-500 text-white hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-500">
+                    Leer mi cuento
+                </button>
+                <button onclick="exportProject('grade2')" class="px-6 py-3 rounded-full text-lg font-semibold transition-colors duration-300 bg-orange-500 text-white hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                    Exportar proyecto
+                </button>
+                <input type="file" id="import-grade2" accept=".json" class="hidden" onchange="importProject(event, 'grade2')">
+                <button onclick="document.getElementById('import-grade2').click()" class="px-6 py-3 rounded-full text-lg font-semibold transition-colors duration-300 bg-blue-500 text-white hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    Importar proyecto
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let isDrawing = false;
+    let lastX = 0;
+    let lastY = 0;
+    
+    // General Functions
+    document.addEventListener('DOMContentLoaded', () => {
+        const savedGrade = localStorage.getItem('currentGrade');
+        if (savedGrade) {
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('app-container').classList.remove('hidden');
+            showGrade(savedGrade);
+            loadData(savedGrade);
+        }
+        
+        // Save data on any input change
+        document.querySelectorAll('textarea, input[type="text"], #editor').forEach(element => {
+            element.addEventListener('input', () => {
+                const currentGrade = localStorage.getItem('currentGrade');
+                if (currentGrade) {
+                    saveData(currentGrade);
+                }
+            });
+        });
+
+        // Set up canvas event listeners for both grades
+        ['grade1', 'grade2'].forEach(gradeId => {
+            const canvas = document.getElementById(`drawing-canvas-${gradeId}`);
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.lineWidth = 5;
+
+                // Set canvas size dynamically to fit container
+                const setCanvasSize = () => {
+                    const container = canvas.parentElement;
+                    canvas.width = container.offsetWidth;
+                    canvas.height = container.offsetHeight;
+                    loadCanvasState(gradeId);
+                };
+                setCanvasSize();
+                window.addEventListener('resize', setCanvasSize);
+
+                const getCanvasCoords = (e) => {
+                    const rect = canvas.getBoundingClientRect();
+                    let clientX, clientY;
+                    if (e.touches) {
+                        clientX = e.touches[0].clientX;
+                        clientY = e.touches[0].clientY;
+                    } else {
+                        clientX = e.clientX;
+                        clientY = e.clientY;
+                    }
+                    return {
+                        x: clientX - rect.left,
+                        y: clientY - rect.top
+                    };
+                };
+
+                const startDrawing = (e) => {
+                    isDrawing = true;
+                    const coords = getCanvasCoords(e);
+                    [lastX, lastY] = [coords.x, coords.y];
+                };
+
+                const stopDrawing = () => {
+                    isDrawing = false;
+                    saveData(localStorage.getItem('currentGrade'));
+                };
+
+                const drawOnCanvas = (e) => {
+                    if (!isDrawing) return;
+                    e.preventDefault();
+                    const coords = getCanvasCoords(e);
+                    const colorPicker = document.getElementById(`color-picker-${gradeId}`);
+                    ctx.strokeStyle = colorPicker.value;
+                    ctx.beginPath();
+                    ctx.moveTo(lastX, lastY);
+                    ctx.lineTo(coords.x, coords.y);
+                    ctx.stroke();
+                    [lastX, lastY] = [coords.x, coords.y];
+                };
+                
+                canvas.addEventListener('mousedown', startDrawing);
+                canvas.addEventListener('mousemove', drawOnCanvas);
+                canvas.addEventListener('mouseup', stopDrawing);
+                canvas.addEventListener('mouseout', stopDrawing);
+
+                canvas.addEventListener('touchstart', startDrawing, { passive: false });
+                canvas.addEventListener('touchmove', drawOnCanvas, { passive: false });
+                canvas.addEventListener('touchend', stopDrawing);
+            }
+        });
+    });
+
+    function startCourse(gradeId) {
+        localStorage.setItem('currentGrade', gradeId);
+        document.getElementById('welcome-screen').classList.add('hidden');
+        document.getElementById('app-container').classList.remove('hidden');
+        showGrade(gradeId);
+        loadData(gradeId);
+    }
+    
+    function showGrade(gradeId) {
+        document.querySelectorAll('.grade-section').forEach(section => {
+            section.classList.add('hidden');
+        });
+        document.getElementById(gradeId).classList.remove('hidden');
+
+        document.querySelectorAll('.grade-button').forEach(button => {
+            button.classList.remove('bg-purple-500', 'bg-orange-500');
+            button.classList.add('bg-gray-300', 'text-gray-700');
+        });
+
+        if (gradeId === 'grade1') {
+            document.querySelector(`.grade-button[onclick="showGrade('${gradeId}')"]`).classList.remove('bg-gray-300', 'text-gray-700');
+            document.querySelector(`.grade-button[onclick="showGrade('${gradeId}')"]`).classList.add('bg-purple-500', 'text-white');
+        } else if (gradeId === 'grade2') {
+            document.querySelector(`.grade-button[onclick="showGrade('${gradeId}')"]`).classList.remove('bg-gray-300', 'text-gray-700');
+            document.querySelector(`.grade-button[onclick="showGrade('${gradeId}')"]`).classList.add('bg-orange-500', 'text-white');
+        }
+    }
+
+    function resetData() {
+        const confirmReset = window.confirm("¿Estás seguro de que quieres borrar tu progreso y empezar de nuevo?");
+        if (confirmReset) {
+            localStorage.clear();
+            window.location.reload();
+        }
+    }
+
+    function saveData(grade) {
+        const data = {};
+        const studentName = document.getElementById('student-name').value;
+        data.studentName = studentName;
+
+        if (grade === 'grade1') {
+            data.q1 = document.getElementById('grade1-q1').value;
+            data.q2 = document.getElementById('grade1-q2').value;
+            data.q3 = document.getElementById('grade1-q3').value;
+            data.q4 = document.getElementById('grade1-q4').value;
+            data.q5 = document.getElementById('grade1-q5').value;
+            data.q6 = document.getElementById('grade1-q6').value;
+            data.q7 = document.getElementById('grade1-q7').value;
+            const canvas = document.getElementById('drawing-canvas-grade1');
+            if (canvas) {
+                data.canvasData = canvas.toDataURL();
+            }
+        } else if (grade === 'grade2') {
+            data.q1_title = document.getElementById('grade2-q1-title').value;
+            data.q2_character = document.getElementById('grade2-q2-character').value;
+            data.q3_setting = document.getElementById('grade2-q3-setting').value;
+            data.q4_problem = document.getElementById('grade2-q4-problem').value;
+            data.editorContent = document.getElementById('editor').innerHTML;
+            const canvas = document.getElementById('drawing-canvas-grade2');
+            if (canvas) {
+                data.canvasData = canvas.toDataURL();
+            }
+        }
+        localStorage.setItem(`data-${grade}`, JSON.stringify(data));
+    }
+    
+    function loadCanvasState(grade) {
+        const savedData = localStorage.getItem(`data-${grade}`);
+        if (savedData) {
+            const data = JSON.parse(savedData);
+            if (data.canvasData) {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.getElementById(`drawing-canvas-${grade}`);
+                    const ctx = canvas.getContext('2d');
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                };
+                img.src = data.canvasData;
+            }
+        }
+    }
+
+    function loadData(grade) {
+        const savedData = localStorage.getItem(`data-${grade}`);
+        if (savedData) {
+            const data = JSON.parse(savedData);
+            document.getElementById('student-name').value = data.studentName || '';
+            if (grade === 'grade1') {
+                document.getElementById('grade1-q1').value = data.q1 || '';
+                document.getElementById('grade1-q2').value = data.q2 || '';
+                document.getElementById('grade1-q3').value = data.q3 || '';
+                document.getElementById('grade1-q4').value = data.q4 || '';
+                document.getElementById('grade1-q5').value = data.q5 || '';
+                document.getElementById('grade1-q6').value = data.q6 || '';
+                document.getElementById('grade1-q7').value = data.q7 || '';
+            } else if (grade === 'grade2') {
+                document.getElementById('grade2-q1-title').value = data.q1_title || '';
+                document.getElementById('grade2-q2-character').value = data.q2_character || '';
+                document.getElementById('grade2-q3-setting').value = data.q3_setting || '';
+                document.getElementById('grade2-q4-problem').value = data.q4_problem || '';
+                document.getElementById('editor').innerHTML = data.editorContent || '<p>Escribe aquí para terminar tu historia...</p>';
+            }
+            loadCanvasState(grade);
+        }
+    }
+
+    // Export/Import Functions
+    function exportProject(grade) {
+        const studentName = document.getElementById('student-name').value || "anonimo";
+        const fileName = `${studentName.replace(/\s+/g, '_')}_grado${grade.slice(-1)}.json`;
+        
+        let dataToExport = {};
+        if (grade === 'grade1') {
+            dataToExport = {
+                'nombre_autor': studentName,
+                'personaje': document.getElementById('grade1-q1').value,
+                'que_es': document.getElementById('grade1-q2').value,
+                'que_le_gusta': document.getElementById('grade1-q3').value,
+                'lugar': document.getElementById('grade1-q4').value,
+                'amigo': document.getElementById('grade1-q5').value,
+                'problema': document.getElementById('grade1-q6').value,
+                'final': document.getElementById('grade1-q7').value,
+                'dibujo_data_url': document.getElementById('drawing-canvas-grade1').toDataURL(),
+            };
+        } else if (grade === 'grade2') {
+            dataToExport = {
+                'nombre_autor': studentName,
+                'titulo': document.getElementById('grade2-q1-title').value,
+                'personaje_descripcion': document.getElementById('grade2-q2-character').value,
+                'lugar': document.getElementById('grade2-q3-setting').value,
+                'problema': document.getElementById('grade2-q4-problem').value,
+                'historia_html': document.getElementById('editor').innerHTML,
+                'dibujo_data_url': document.getElementById('drawing-canvas-grade2').toDataURL(),
+            };
+        }
+        
+        const dataStr = JSON.stringify(dataToExport, null, 2);
+        const blob = new Blob([dataStr], { type: 'application/json' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = fileName;
+        link.click();
+        URL.revokeObjectURL(link.href);
+    }
+    
+    function importProject(event, grade) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            try {
+                const importedData = JSON.parse(e.target.result);
+                document.getElementById('student-name').value = importedData.nombre_autor || '';
+
+                if (grade === 'grade1') {
+                    document.getElementById('grade1-q1').value = importedData.personaje || '';
+                    document.getElementById('grade1-q2').value = importedData.que_es || '';
+                    document.getElementById('grade1-q3').value = importedData.que_le_gusta || '';
+                    document.getElementById('grade1-q4').value = importedData.lugar || '';
+                    document.getElementById('grade1-q5').value = importedData.amigo || '';
+                    document.getElementById('grade1-q6').value = importedData.problema || '';
+                    document.getElementById('grade1-q7').value = importedData.final || '';
+                    if (importedData.dibujo_data_url) {
+                        const img = new Image();
+                        img.onload = () => {
+                            const canvas = document.getElementById('drawing-canvas-grade1');
+                            const ctx = canvas.getContext('2d');
+                            ctx.clearRect(0, 0, canvas.width, canvas.height);
+                            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        };
+                        img.src = importedData.dibujo_data_url;
+                    }
+                } else if (grade === 'grade2') {
+                    document.getElementById('grade2-q1-title').value = importedData.titulo || '';
+                    document.getElementById('grade2-q2-character').value = importedData.personaje_descripcion || '';
+                    document.getElementById('grade2-q3-setting').value = importedData.lugar || '';
+                    document.getElementById('grade2-q4-problem').value = importedData.problema || '';
+                    document.getElementById('editor').innerHTML = importedData.historia_html || '<p>Escribe aquí para terminar tu historia...</p>';
+                    if (importedData.dibujo_data_url) {
+                        const img = new Image();
+                        img.onload = () => {
+                            const canvas = document.getElementById('drawing-canvas-grade2');
+                            const ctx = canvas.getContext('2d');
+                            ctx.clearRect(0, 0, canvas.width, canvas.height);
+                            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        };
+                        img.src = importedData.dibujo_data_url;
+                    }
+                }
+                saveData(grade);
+                window.alert("¡Proyecto importado con éxito!");
+            } catch (error) {
+                window.alert("Error al importar el archivo. Asegúrate de que es un archivo de proyecto válido.");
+            }
+        };
+        reader.readAsText(file);
+    }
+
+    // Story Reading Functions
+    function readStory(grade) {
+        let storyText = '';
+        if (grade === 'grade1') {
+            const q1 = document.getElementById('grade1-q1').value;
+            const q2 = document.getElementById('grade1-q2').value;
+            const q3 = document.getElementById('grade1-q3').value;
+            const q4 = document.getElementById('grade1-q4').value;
+            const q5 = document.getElementById('grade1-q5').value;
+            const q6 = document.getElementById('grade1-q6').value;
+            const q7 = document.getElementById('grade1-q7').value;
+            storyText = `Mi personaje se llama ${q1 || '...'}, es un(a) ${q2 || '...'}.\nLe encanta ${q3 || '...'}.\nLa historia sucede en ${q4 || '...'} y tiene un amigo que es ${q5 || '...'}.\nSe enfrenta a un problema: ${q6 || '...'}.\nAl final de la historia, pasa lo siguiente: ${q7 || '...'}.`;
+        } else if (grade === 'grade2') {
+            const title = document.getElementById('grade2-q1-title').value;
+            const charDesc = document.getElementById('grade2-q2-character').value;
+            const setting = document.getElementById('grade2-q3-setting').value;
+            const problem = document.getElementById('grade2-q4-problem').value;
+            const story = document.getElementById('editor').innerText;
+            storyText = `Título: ${title}\n\n${charDesc}\n\n${setting}\n\n${problem}\n\n${story}`;
+        }
+        
+        const modal = document.createElement('div');
+        modal.classList.add('fixed', 'inset-0', 'bg-gray-900', 'bg-opacity-75', 'flex', 'items-center', 'justify-center', 'z-50');
+        modal.innerHTML = `
+            <div class="bg-white p-6 sm:p-8 rounded-lg shadow-xl max-w-md w-full mx-4">
+                <h3 class="text-xl font-bold mb-4 text-center">¡Tu historia suena así!</h3>
+                <div class="bg-gray-100 p-4 rounded-lg overflow-y-auto max-h-96 whitespace-pre-wrap">
+                    ${storyText}
+                </div>
+                <button onclick="this.closest('.fixed').remove()" class="mt-4 w-full py-2 rounded-full bg-purple-500 text-white hover:bg-purple-600">Cerrar</button>
+            </div>
+        `;
+        document.body.appendChild(modal);
+    }
+    
+    // Grade 2 Functions
+    function formatText(command, value) {
+        document.execCommand(command, false, value);
+        document.getElementById('editor').focus();
+    }
+    
+    // Drawing Functions
+    function clearCanvas(canvasId) {
+        const canvas = document.getElementById(canvasId);
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const currentGrade = localStorage.getItem('currentGrade');
+        if (currentGrade) {
+            saveData(currentGrade);
+        }
+    }
+
+    function downloadCanvas(canvasId) {
+        const canvas = document.getElementById(canvasId);
+        const link = document.createElement('a');
+        link.download = 'mi_dibujo.png';
+        link.href = canvas.toDataURL();
+        link.click();
+    }
+</script>
+
+</body>
+</html>
